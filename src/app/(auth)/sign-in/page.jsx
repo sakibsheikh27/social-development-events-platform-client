@@ -35,33 +35,34 @@ const LoginPage = () => {
   };
 
   // Email & Password Login
-  const handleLogin = async (e) => {
-    e.preventDefault();
+ const handleLogin = async (e) => {
+  e.preventDefault();
 
-    try {
-      setLoading(true);
+  try {
+    setLoading(true);
 
-      const { error } = await authClient.signIn.email({
-        email: formData.email,
-        password: formData.password,
-      });
+    const { error } = await authClient.signIn.email({
+      email: formData.email,
+      password: formData.password,
+    });
 
-      if (error) {
-        toast.error(error.message || "Invalid email or password");
-        return;
-      }
-
-      toast.success("Login successful!");
-
-      router.push("/");
-      router.refresh();
-
-    } catch (error) {
-      toast.error(error.message || "Something went wrong!");
-    } finally {
-      setLoading(false);
+    if (error) {
+      toast.error(error.message || "Invalid email or password");
+      return;
     }
-  };
+
+    // Get updated session
+    await authClient.getSession();
+
+    toast.success("Login successful!");
+
+    router.replace("/");
+  } catch (error) {
+    toast.error(error.message || "Something went wrong!");
+  } finally {
+    setLoading(false);
+  }
+};
 
   // Google Login
   const handleGoogleLogin = async () => {
