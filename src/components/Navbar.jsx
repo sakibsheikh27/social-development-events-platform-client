@@ -58,7 +58,7 @@ const Navbar = () => {
               </button>
             ) : (
               <Link
-                href="/login"
+                href="/sign-in"
                 className="flex items-center gap-2 rounded-lg bg-emerald-600 px-5 py-2.5 font-semibold text-white hover:bg-emerald-700 transition"
               >
                 <LogIn size={18} />
